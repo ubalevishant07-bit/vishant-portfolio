@@ -7,7 +7,7 @@ import { RESOURCES, type Field } from './config'
 
 type Row = Record<string, any>
 const toForm = (fields: Field[], row?: Row): Row => Object.fromEntries(fields.map(f => [f.key,
-  row?.[f.key] ?? (f.type === 'checkbox' ? false : f.type === 'tags' ? [] : f.type === 'number' ? 0 : '')]))
+  f.type === 'year' ? String(row?.[f.key] ?? '').slice(0, 4) : (row?.[f.key] ?? (f.type === 'checkbox' ? false : f.type === 'tags' ? [] : f.type === 'number' ? 0 : ''))]))
 
 export default function ResourceAdmin() {
   const { resource = '' } = useParams()
@@ -38,6 +38,7 @@ export default function ResourceAdmin() {
     const out: Row = {}
     for (const f of cfg.fields) {
       let v = form[f.key]
+      if (f.type === 'year') v = v ? String(v).slice(0, 4) + '-01-01' : null
       if (f.type === 'url') { if (v) { v = safeUrl(v); if (!v) return setError(`${f.label}: enter a valid https:// address.`) } else v = null }
       if (f.type === 'date' && !v) v = null
       if (f.type === 'file' && f.required && !v) return setError(`${f.label} is required.`)
@@ -77,8 +78,8 @@ export default function ResourceAdmin() {
             : f.type === 'file' ? <>
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" onChange={e => onFile(f, e.target.files?.[0])} />
                 {form[f.key] && <small>Uploaded: {form[f.key]}</small>}</>
-            : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} required={f.required} pattern={f.pattern}
-                value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : e.target.value })} />}
+            : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} required={f.required} maxLength={f.type === 'year' ? 4 : undefined} inputMode={f.type === 'year' ? 'numeric' : undefined} pattern={f.type === 'year' ? '\d{4}' : f.pattern}
+                value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : f.type === 'year' ? e.target.value.replace(/\D/g, '').slice(0, 4) : e.target.value })} />}
           </label>
         ))}
         <div><button className="btn" disabled={busy}>{busy ? 'Workingâ€¦' : editing ? 'Save changes' : 'Add'}</button>
@@ -100,4 +101,6 @@ export default function ResourceAdmin() {
     </section>
   )
 }
+
+
 

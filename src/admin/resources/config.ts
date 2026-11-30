@@ -1,4 +1,4 @@
-export type FieldType = 'text' | 'textarea' | 'checkbox' | 'number' | 'date' | 'tags' | 'url' | 'file'
+﻿export type FieldType = 'text' | 'textarea' | 'checkbox' | 'number' | 'date' | 'year' | 'tags' | 'url' | 'file'
 export interface Field { key: string; label: string; type: FieldType; required?: boolean; pattern?: string }
 export interface Resource {
   table: string; title: string; label: (r: Record<string, any>) => string
@@ -27,7 +27,7 @@ export const RESOURCES: Record<string, Resource> = {
     t('name', 'Skill', true), t('category', 'Category', true), t('icon', 'Icon name'), { key: 'sort_order', label: 'Order', type: 'number' }, check('visible', 'Visible') ] },
   education: { table: 'education', title: 'Education', order: 'sort_order', label: r => `${r.course}, ${r.institution}`, fields: [
     t('institution', 'Institution', true), t('course', 'Course', true), t('department', 'Department'), area('description', 'Description'),
-    { key: 'start_date', label: 'Start', type: 'date' }, { key: 'end_date', label: 'End', type: 'date' }, { key: 'sort_order', label: 'Order', type: 'number' }, check('visible', 'Visible') ] },
+    { key: 'start_date', label: 'Start (YYYY)', type: 'year' }, { key: 'end_date', label: 'End (YYYY)', type: 'year' }, { key: 'sort_order', label: 'Order', type: 'number' }, check('visible', 'Visible') ] },
   achievements: { table: 'achievements', title: 'Achievements', order: 'achieved_on', label: r => r.title, fields: [
     t('title', 'Title', true), area('description', 'Description'), { key: 'achieved_on', label: 'Date', type: 'date' },
     { key: 'image_url', label: 'Supporting image', type: 'file' }, check('featured', 'Highlight on home page'), check('visible', 'Visible') ] },
@@ -43,3 +43,4 @@ export const RESOURCES: Record<string, Resource> = {
   gallery: { table: 'gallery', title: 'Gallery', order: 'sort_order', label: r => r.caption || r.url, fields: [
     { key: 'url', label: 'Image', type: 'file', required: true }, t('caption', 'Caption'), { key: 'sort_order', label: 'Order', type: 'number' } ] },
 }
+
