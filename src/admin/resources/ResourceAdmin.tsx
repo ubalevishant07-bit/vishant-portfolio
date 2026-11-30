@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+﻿import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { safeUrl } from '../../lib/url'
@@ -73,7 +73,7 @@ export default function ResourceAdmin() {
           <label key={f.key}>{f.label}
             {f.type === 'textarea' ? <textarea rows={4} value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />
             : f.type === 'checkbox' ? <input type="checkbox" checked={!!form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.checked })} />
-            : f.type === 'tags' ? <input value={(form[f.key] as string[]).join(', ')} onChange={e => setForm({ ...form, [f.key]: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })} />
+            : f.type === 'tags' ? <input value={(Array.isArray(form[f.key]) ? form[f.key] : []).join(', ')} onChange={e => setForm({ ...form, [f.key]: e.target.value.split(',').map(s => s.trim()).filter(Boolean) })} />
             : f.type === 'file' ? <>
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" onChange={e => onFile(f, e.target.files?.[0])} />
                 {form[f.key] && <small>Uploaded: {form[f.key]}</small>}</>
@@ -81,10 +81,10 @@ export default function ResourceAdmin() {
                 value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : e.target.value })} />}
           </label>
         ))}
-        <div><button className="btn" disabled={busy}>{busy ? 'Working…' : editing ? 'Save changes' : 'Add'}</button>
+        <div><button className="btn" disabled={busy}>{busy ? 'Workingâ€¦' : editing ? 'Save changes' : 'Add'}</button>
           {editing && <button type="button" className="btn btn--ghost" onClick={() => { setEditing(undefined); setForm(toForm(cfg.fields)) }}>Cancel</button>}</div>
       </form>
-      {rows === null ? <p>Loading…</p> : rows.length === 0 ? <p>Nothing here yet. Use the form above to add the first entry.</p> : (
+      {rows === null ? <p>Loadingâ€¦</p> : rows.length === 0 ? <p>Nothing here yet. Use the form above to add the first entry.</p> : (
         <ul className="admin-list">
           {rows.map(r => (
             <li key={r.id}>
@@ -100,3 +100,4 @@ export default function ResourceAdmin() {
     </section>
   )
 }
+
