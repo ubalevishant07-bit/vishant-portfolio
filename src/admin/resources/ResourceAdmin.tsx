@@ -78,7 +78,7 @@ export default function ResourceAdmin() {
             : f.type === 'file' ? <>
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" onChange={e => onFile(f, e.target.files?.[0])} />
                 {form[f.key] && <small>Uploaded: {form[f.key]}</small>}</>
-            : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} required={f.required} maxLength={f.type === 'year' ? 4 : undefined} inputMode={f.type === 'year' ? 'numeric' : undefined} pattern={f.type === 'year' ? '\d{4}' : f.pattern}
+            : <input type={f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'} required={f.required} maxLength={f.type === 'year' ? 4 : undefined} inputMode={f.type === 'year' ? 'numeric' : undefined} pattern={f.type === 'year' ? '[0-9]{4}' : f.pattern}
                 value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : f.type === 'year' ? e.target.value.replace(/\D/g, '').slice(0, 4) : e.target.value })} />}
           </label>
         ))}
@@ -101,6 +101,7 @@ export default function ResourceAdmin() {
     </section>
   )
 }
+
 
 
 
